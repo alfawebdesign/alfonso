@@ -1,0 +1,19 @@
+{
+  "name": "alfonso-mcp-server",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Alfonso MCP server – bridge between Chrome plugin and Claude",
+  "main": "index.js",
+  "bin": {
+    "alfonso-server": "./index.js"
+  },
+  "scripts": {
+    "start": "node index.js"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.12.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

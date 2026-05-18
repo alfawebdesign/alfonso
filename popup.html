@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Alfonso</title>
+  <style>
+    :root {
+      --parchment:     #f0ddb4;
+      --parchment-mid: #e8d09a;
+      --parchment-dark:#d4b87a;
+      --terracotta:    #c4622d;
+      --terra-dark:    #9e4e24;
+      --terra-pulse:   rgba(196, 98, 45, 0.35);
+      --olive:         #7a8c52;
+      --olive-dark:    #5c6a3c;
+      --brown:         #3d2b18;
+      --brown-mid:     #7a5c38;
+      --brown-light:   #b89060;
+      --cream:         #faf4e8;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      width: 280px;
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: 13px;
+      color: var(--brown);
+      background: var(--cream);
+    }
+
+    /* ── Header ── */
+    .header {
+      background: var(--terracotta);
+      color: var(--parchment);
+      padding: 12px 14px 10px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border-bottom: 2px solid var(--terra-dark);
+      position: relative;
+    }
+
+    .header-logo {
+      width: 36px;
+      height: 36px;
+      flex-shrink: 0;
+    }
+
+    .header-logo img {
+      width: 100%;
+      height: 100%;
+      border-radius: 6px;
+      object-fit: cover;
+    }
+
+    .header-text { flex: 1; }
+
+    .header-title {
+      font-size: 15px;
+      font-weight: bold;
+      letter-spacing: 1px;
+      color: var(--parchment);
+    }
+
+    .header-sub {
+      font-size: 10px;
+      opacity: 0.75;
+      margin-top: 1px;
+      font-style: italic;
+      letter-spacing: 0.3px;
+    }
+
+    .server-status {
+      font-size: 10px;
+      font-family: Arial, sans-serif;
+      font-weight: normal;
+      padding: 3px 8px;
+      border-radius: 10px;
+      background: rgba(0,0,0,0.15);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .server-ok      { color: #d4f0b0; }
+    .server-error   { color: #ffc8a0; }
+    .server-unknown { color: rgba(240,221,180,0.55); }
+
+    /* ── Ornamental divider ── */
+    .ornament {
+      text-align: center;
+      font-size: 11px;
+      color: var(--brown-light);
+      letter-spacing: 4px;
+      padding: 5px 0 3px;
+      background: var(--parchment);
+      border-bottom: 1px solid var(--parchment-dark);
+      user-select: none;
+    }
+
+    /* ── Section ── */
+    .section {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--parchment-dark);
+      background: var(--cream);
+    }
+
+    /* ── Toggle button ── */
+    .toggle-btn {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1px solid var(--terra-dark);
+      border-radius: 4px;
+      font-size: 13px;
+      font-family: Georgia, serif;
+      font-weight: bold;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      transition: background 0.15s, transform 0.1s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .toggle-btn:active { transform: scale(0.98); }
+
+    .toggle-btn.off {
+      background: var(--terracotta);
+      color: var(--parchment);
+    }
+
+    .toggle-btn.off:hover { background: var(--terra-dark); }
+
+    .toggle-btn.on {
+      background: var(--olive);
+      color: var(--parchment);
+      border-color: var(--olive-dark);
+      animation: pulse 2s infinite;
+    }
+
+    .toggle-btn.on:hover { background: var(--olive-dark); }
+
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(122,140,82,0.4); }
+      50%       { box-shadow: 0 0 0 5px rgba(122,140,82,0); }
+    }
+
+    .stats {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--brown-mid);
+      margin-top: 9px;
+      font-style: italic;
+    }
+
+    .stats-count {
+      font-weight: bold;
+      font-style: normal;
+      color: var(--terracotta);
+      font-size: 15px;
+      font-family: Georgia, serif;
+    }
+
+    /* ── Annotation list ── */
+    .annotations-list {
+      max-height: 190px;
+      overflow-y: auto;
+      background: var(--cream);
+    }
+
+    .annotations-list::-webkit-scrollbar { width: 4px; }
+    .annotations-list::-webkit-scrollbar-track { background: var(--parchment); }
+    .annotations-list::-webkit-scrollbar-thumb { background: var(--brown-light); border-radius: 2px; }
+
+    .ann-item {
+      padding: 8px 14px;
+      border-bottom: 1px solid var(--parchment-mid);
+      display: flex;
+      gap: 8px;
+      align-items: flex-start;
+    }
+
+    .ann-item:last-child { border-bottom: none; }
+
+    .ann-num {
+      background: var(--terracotta);
+      color: var(--parchment);
+      border-radius: 50%;
+      min-width: 18px;
+      height: 18px;
+      font-size: 10px;
+      font-weight: bold;
+      font-family: Arial, sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 1px;
+      flex-shrink: 0;
+    }
+
+    .ann-content { flex: 1; }
+
+    .ann-text {
+      font-size: 12px;
+      color: var(--brown);
+      line-height: 1.45;
+    }
+
+    .ann-selector {
+      font-size: 10px;
+      color: var(--brown-light);
+      font-family: monospace;
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 195px;
+    }
+
+    .empty-state {
+      text-align: center;
+      color: var(--brown-light);
+      font-size: 12px;
+      font-style: italic;
+      padding: 18px 0;
+    }
+
+    /* ── Actions ── */
+    .actions {
+      display: flex;
+      gap: 8px;
+      padding: 10px 14px 12px;
+      background: var(--parchment);
+      border-top: 1px solid var(--parchment-dark);
+    }
+
+    .action-btn {
+      flex: 1;
+      padding: 7px 0;
+      border: 1px solid var(--parchment-dark);
+      border-radius: 4px;
+      background: var(--parchment);
+      color: var(--brown-mid);
+      font-size: 12px;
+      font-family: Georgia, serif;
+      cursor: pointer;
+      transition: background 0.12s;
+    }
+
+    .action-btn:hover { background: var(--parchment-mid); }
+
+    .action-btn.danger { color: var(--terra-dark); border-color: var(--parchment-dark); }
+    .action-btn.danger:hover { background: #f0d0b8; border-color: var(--terracotta); }
+
+    /* ── Hint ── */
+    .hint {
+      font-size: 10px;
+      font-style: italic;
+      color: var(--brown-light);
+      text-align: center;
+      padding: 0 14px 10px;
+      background: var(--parchment);
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="header-logo">
+      <img src="icons/icon48.png" alt="Alfonso">
+    </div>
+    <div class="header-text">
+      <div class="header-title">Alfonso</div>
+      <div class="header-sub">Visual annotation for Claude</div>
+    </div>
+    <div id="serverStatus" class="server-status server-unknown">⬤ MCP…</div>
+  </div>
+
+  <div class="ornament">— ✦ —</div>
+
+  <div class="section">
+    <button id="toggleBtn" class="toggle-btn off">
+      <span id="toggleIcon"></span>
+      <span id="toggleText">Spustit anotace</span>
+    </button>
+    <div class="stats">
+      <span>Anotace na této stránce:</span>
+      <span class="stats-count" id="statsCount">0</span>
+    </div>
+  </div>
+
+  <div class="section annotations-list" id="annotationsList">
+    <div class="empty-state">Žádné anotace</div>
+  </div>
+
+  <div class="actions">
+    <button class="action-btn danger" id="clearBtn">Smazat vše</button>
+  </div>
+
+  <div class="hint" id="hintText">Klikněte na prvek a popište změnu — Claude to dostane automaticky</div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
