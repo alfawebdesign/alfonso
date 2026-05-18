@@ -84,10 +84,9 @@ Alfonso/
 ├── popup.html           # UI popup v Chrome toolbaru
 ├── popup.js             # Logika popupu
 ├── icons/               # Ikony extension
-├── server/
-│   ├── index.js         # MCP + HTTP server (port 3333)
-│   └── package.json
-└── alfonso/             # Claude Code plugin
+└── server/
+    ├── index.js         # MCP + HTTP server (port 3333)
+    └── package.json
 ```
 
 ---
